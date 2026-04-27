@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Bairro Central</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+    }
+    button {
+      background: #27ae60;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .sugestao {
+      background: #ecf0f1;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Bairro Central</h1>
+  <p>Envie sugestões anônimas para melhorar o bairro</p>
+</header>
+
+<div class="container">
+  <h2>Nova Sugestão</h2>
+  <textarea id="textoSugestao" placeholder="Digite sua sugestão..."></textarea>
+  <button onclick="enviarSugestao()">Enviar</button>
+
+  <h2>Sugestões dos moradores</h2>
+  <div id="listaSugestoes"></div>
+</div>
+
+<script>
+  let sugestoes = JSON.parse(localStorage.getItem("sugestoes")) || [];
+
+  function enviarSugestao() {
+    const texto = document.getElementById("textoSugestao").value;
+
+    if (texto.trim() === "") {
+      alert("Digite uma sugestão!");
+      return;
+    }
+
+    sugestoes.push(texto);
+    localStorage.setItem("sugestoes", JSON.stringify(sugestoes));
+
+    document.getElementById("textoSugestao").value = "";
+    mostrarSugestoes();
+  }
+
+  function mostrarSugestoes() {
+    const lista = document.getElementById("listaSugestoes");
+    lista.innerHTML = "";
+
+    sugestoes.forEach(s => {
+      const div = document.createElement("div");
+      div.className = "sugestao";
+      div.innerText = s;
+      lista.appendChild(div);
+    });
+  }
+
+  mostrarSugestoes();
+</script>
+
+</body>
+</html>
